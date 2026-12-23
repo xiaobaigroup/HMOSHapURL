@@ -72,6 +72,11 @@
       "label": "PicACG-OH",
       "url": "https://github.com/Luxcis/PicACG_Next"
     }
+,
+   {
+      "label": "AxonHub-Harmony",
+      "url": "https://github.com/fryandev/axonhub"
+    }
   ],
   "updateTime": "1747585934677"
 }
