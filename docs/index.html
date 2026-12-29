@@ -39,16 +39,27 @@
 
   <main class="container">
     <section class="toolbar" aria-label="搜索与筛选">
-      <label class="search-wrap">
-        <span class="search-icon" aria-hidden="true">⌕</span>
-        <input id="search" type="search" placeholder="搜索应用名称、简介或仓库…" autocomplete="off" />
-      </label>
-      <div id="chips" class="chips" role="tablist" aria-label="分类筛选"></div>
+      <div class="search-row">
+        <label class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="search" type="search" placeholder="搜索应用名称、简介或仓库…" autocomplete="off" />
+        </label>
+        <label class="page-size-wrap">
+          <span>每页</span>
+          <select id="pageSize" aria-label="每页显示数量">
+            <option value="12">12</option>
+            <option value="24">24</option>
+            <option value="48">48</option>
+          </select>
+        </label>
+      </div>
+      <div id="chips" class="chips" role="tablist" aria-label="标签筛选"></div>
     </section>
 
     <div id="status" class="status" role="status">正在加载收藏集…</div>
     <section id="grid" class="grid" aria-live="polite"></section>
     <div id="empty" class="empty" hidden>没有匹配的应用</div>
+    <nav id="pager" class="pager" aria-label="分页" hidden></nav>
   </main>
 
   <footer class="footer">
@@ -56,6 +67,8 @@
       <p>本页面仅提供第三方项目仓库链接的收藏汇总，不托管任何安装包；安装前请自行评估风险。</p>
       <p class="footer-links">
         <a href="https://github.com/xiaobaigroup/HMOSHapURL/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">贡献指南</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/xiaobaigroup/HMOSHapURL/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志</a>
         <span aria-hidden="true">·</span>
         <a href="https://github.com/xiaobaigroup/HMOSHapURL/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0</a>
         <span aria-hidden="true">·</span>
@@ -65,6 +78,11 @@
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <button id="backTop" class="back-top" type="button" aria-label="回到顶部" title="回到顶部">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 5l-7 7h4v6h6v-6h4z" fill="currentColor"></path>
+    </svg>
+  </button>
   <script src="./app.js" defer></script>
 </body>
 </html>

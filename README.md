@@ -40,10 +40,11 @@
 ## 收录规则
 
 - 开源、已适配 HarmonyOS / OpenHarmony、可获取 `.hap` / `.app` / `.zip` 等鸿蒙安装包
+- 不限代码托管平台：GitHub、Gitee、GitCode、GitLab 等公开仓库均可收录（GitBox 版本自动检测支持 GitHub / Gitee / GitCode）
 - 合法合规、来源可靠（优先官方主仓库）；衍生版、分支、原版、预发布链接写入 `remark`，不单独建条目
-- 已归档但安装包仍可获取：保留条目，`remark` 标注「已归档」
+- 已归档但安装包仍可获取：保留条目，`remark` 标注「已归档」；长期不活跃：保留条目，`remark` 标注「不活跃」
 
-完整收录标准、字段规范与提交步骤见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+完整收录标准、字段规范与提交步骤见 [CONTRIBUTING.md](CONTRIBUTING.md)，变更记录见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 免责声明
 

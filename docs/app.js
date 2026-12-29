@@ -7,12 +7,28 @@
     'https://ghfast.top/https://raw.githubusercontent.com/xiaobaigroup/HMOSHapURL/main/repo_config.json'
   ];
   var DEEP_LINK_PREFIX = 'gitbox://import';
-  var CATEGORY_ORDER = ['工具', '浏览器', '影音', '串流', '动漫', '阅读', '开发'];
+  var TAG_ORDER = ['工具', '网络', '浏览器', '影音', '串流', '游戏', '动漫', '插画', '小说', '短剧', '阅读', '开发'];
+  var PAGE_SIZES = [12, 24, 48];
+  var PAGE_SIZE_KEY = 'hmos-hap-page-size';
+
+  function loadPageSize() {
+    try {
+      var saved = Number(window.localStorage.getItem(PAGE_SIZE_KEY));
+      if (PAGE_SIZES.indexOf(saved) !== -1) {
+        return saved;
+      }
+    } catch (e) {
+      // localStorage 不可用时走默认值
+    }
+    return PAGE_SIZES[0];
+  }
 
   var state = {
     repos: [],
-    activeCategory: '全部',
+    activeTag: '全部',
     keyword: '',
+    page: 1,
+    pageSize: loadPageSize(),
     loading: true,
     error: ''
   };
@@ -24,15 +40,51 @@
     importAllBtn: document.getElementById('importAllBtn'),
     copyConfigBtn: document.getElementById('copyConfigBtn'),
     search: document.getElementById('search'),
+    pageSize: document.getElementById('pageSize'),
     chips: document.getElementById('chips'),
     status: document.getElementById('status'),
     grid: document.getElementById('grid'),
     empty: document.getElementById('empty'),
-    toast: document.getElementById('toast')
+    pager: document.getElementById('pager'),
+    toast: document.getElementById('toast'),
+    backTop: document.getElementById('backTop')
   };
+
+  /** Fisher-Yates 洗牌：每次刷新页面随机展示顺序 */
+  function shuffle(list) {
+    for (var i = list.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = list[i];
+      list[i] = list[j];
+      list[j] = tmp;
+    }
+    return list;
+  }
 
   function toText(value) {
     return typeof value === 'string' ? value.trim() : '';
+  }
+
+  function normalizeTags(raw) {
+    var tags = [];
+    if (Array.isArray(raw.tags)) {
+      raw.tags.forEach(function (t) {
+        var text = toText(t);
+        if (text && tags.indexOf(text) === -1) {
+          tags.push(text);
+        }
+      });
+    } else {
+      // 兼容旧字段 category（单值）
+      var legacy = toText(raw.category);
+      if (legacy) {
+        tags.push(legacy);
+      }
+    }
+    if (tags.length === 0) {
+      tags.push('其它');
+    }
+    return tags;
   }
 
   function normalizeRepo(raw) {
@@ -48,7 +100,8 @@
       label: label,
       url: url,
       intro: toText(raw.intro),
-      category: toText(raw.category) || '其它',
+      tags: normalizeTags(raw),
+      submittedBy: toText(raw.submittedBy),
       remark: toText(raw.remark)
     };
   }
@@ -58,7 +111,7 @@
       var u = new URL(url);
       var host = u.hostname.replace(/^www\./, '');
       var parts = u.pathname.split('/').filter(function (p) { return p !== ''; });
-      var shortName = parts.length >= 2 ? parts[0] + '/' + parts[1] : (parts[0] || host);
+      var shortName = parts.length >= 2 ? parts.join('/') : (parts[0] || host);
       return { host: host, name: shortName };
     } catch (e) {
       return { host: '', name: url };
@@ -157,7 +210,7 @@
   function visibleRepos() {
     var keyword = state.keyword.toLowerCase();
     return state.repos.filter(function (repo) {
-      if (state.activeCategory !== '全部' && repo.category !== state.activeCategory) {
+      if (state.activeTag !== '全部' && repo.tags.indexOf(state.activeTag) === -1) {
         return false;
       }
       if (!keyword) {
@@ -165,38 +218,51 @@
       }
       var parsed = parseRepoUrl(repo.url);
       return (repo.label + ' ' + repo.intro + ' ' + repo.remark + ' ' +
-        repo.category + ' ' + repo.url + ' ' + parsed.name).toLowerCase().indexOf(keyword) !== -1;
+        repo.tags.join(' ') + ' ' + repo.url + ' ' + parsed.name).toLowerCase().indexOf(keyword) !== -1;
     });
   }
 
-  function renderChips() {
-    var categories = ['全部'];
-    CATEGORY_ORDER.forEach(function (cat) {
-      if (state.repos.some(function (r) { return r.category === cat; }) && categories.indexOf(cat) === -1) {
-        categories.push(cat);
+  function allTags() {
+    var tags = ['全部'];
+    TAG_ORDER.forEach(function (tag) {
+      if (state.repos.some(function (r) { return r.tags.indexOf(tag) !== -1; }) && tags.indexOf(tag) === -1) {
+        tags.push(tag);
       }
     });
     state.repos.forEach(function (r) {
-      if (categories.indexOf(r.category) === -1) {
-        categories.push(r.category);
-      }
+      r.tags.forEach(function (tag) {
+        if (tags.indexOf(tag) === -1) {
+          tags.push(tag);
+        }
+      });
     });
+    return tags;
+  }
 
+  function renderChips() {
+    var tags = allTags();
     els.chips.textContent = '';
-    categories.forEach(function (cat) {
+    tags.forEach(function (tag) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'chip';
       btn.setAttribute('role', 'tab');
-      btn.setAttribute('aria-selected', cat === state.activeCategory ? 'true' : 'false');
-      btn.textContent = cat;
+      btn.setAttribute('aria-selected', tag === state.activeTag ? 'true' : 'false');
+      btn.textContent = tag;
       btn.addEventListener('click', function () {
-        state.activeCategory = cat;
+        state.activeTag = tag;
+        state.page = 1;
         renderChips();
         renderGrid();
       });
       els.chips.appendChild(btn);
     });
+  }
+
+  /** 状态词须位于备注开头或分隔符后（如「已归档；分支：...」），括号内转述（如「原版（不活跃）」）不触发主卡片徽标 */
+  function hasRemarkStatus(remark, status) {
+    var pattern = new RegExp('(^|[；;，,。\\s])' + status);
+    return pattern.test(remark);
   }
 
   function appendLinkified(parent, text) {
@@ -233,16 +299,24 @@
     title.textContent = repo.label;
     head.appendChild(title);
 
-    var category = document.createElement('span');
-    category.className = 'tag';
-    category.textContent = repo.category;
-    head.appendChild(category);
+    repo.tags.forEach(function (tag, index) {
+      var tagEl = document.createElement('span');
+      tagEl.className = index === 0 ? 'tag' : 'tag tag-secondary';
+      tagEl.textContent = tag;
+      head.appendChild(tagEl);
+    });
 
-    if (repo.remark.indexOf('已归档') !== -1) {
+    if (hasRemarkStatus(repo.remark, '已归档')) {
       var archived = document.createElement('span');
       archived.className = 'tag tag-warn';
       archived.textContent = '已归档';
       head.appendChild(archived);
+    }
+    if (hasRemarkStatus(repo.remark, '不活跃')) {
+      var inactive = document.createElement('span');
+      inactive.className = 'tag tag-warn';
+      inactive.textContent = '不活跃';
+      head.appendChild(inactive);
     }
     card.appendChild(head);
 
@@ -276,6 +350,23 @@
       card.appendChild(remark);
     }
 
+    if (repo.submittedBy) {
+      var submitter = document.createElement('p');
+      submitter.className = 'card-submitter';
+      submitter.appendChild(document.createTextNode('上架者：'));
+      if (repo.submittedBy !== '网络收录' && /^[A-Za-z0-9-]+$/.test(repo.submittedBy)) {
+        var submitterLink = document.createElement('a');
+        submitterLink.href = 'https://github.com/' + repo.submittedBy;
+        submitterLink.textContent = repo.submittedBy;
+        submitterLink.target = '_blank';
+        submitterLink.rel = 'noopener';
+        submitter.appendChild(submitterLink);
+      } else {
+        submitter.appendChild(document.createTextNode(repo.submittedBy));
+      }
+      card.appendChild(submitter);
+    }
+
     var actions = document.createElement('div');
     actions.className = 'card-actions';
 
@@ -300,13 +391,91 @@
     return card;
   }
 
+  function renderPager(totalItems, totalPages) {
+    els.pager.textContent = '';
+    if (totalItems === 0 || totalPages <= 1) {
+      els.pager.hidden = true;
+      return;
+    }
+    els.pager.hidden = false;
+
+    var prev = document.createElement('button');
+    prev.type = 'button';
+    prev.className = 'page-btn';
+    prev.textContent = '上一页';
+    prev.disabled = state.page <= 1;
+    prev.addEventListener('click', function () {
+      if (state.page > 1) {
+        state.page -= 1;
+        renderGrid();
+        scrollToGrid();
+      }
+    });
+    els.pager.appendChild(prev);
+
+    for (var p = 1; p <= totalPages; p++) {
+      (function (pageNo) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'page-btn';
+        btn.textContent = String(pageNo);
+        if (pageNo === state.page) {
+          btn.setAttribute('aria-current', 'page');
+        }
+        btn.addEventListener('click', function () {
+          if (state.page !== pageNo) {
+            state.page = pageNo;
+            renderGrid();
+            scrollToGrid();
+          }
+        });
+        els.pager.appendChild(btn);
+      })(p);
+    }
+
+    var next = document.createElement('button');
+    next.type = 'button';
+    next.className = 'page-btn';
+    next.textContent = '下一页';
+    next.disabled = state.page >= totalPages;
+    next.addEventListener('click', function () {
+      if (state.page < totalPages) {
+        state.page += 1;
+        renderGrid();
+        scrollToGrid();
+      }
+    });
+    els.pager.appendChild(next);
+  }
+
+  function scrollToGrid() {
+    var top = els.grid.getBoundingClientRect().top + window.pageYOffset - 90;
+    try {
+      window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+    } catch (e) {
+      window.scrollTo(0, Math.max(top, 0));
+    }
+  }
+
   function renderGrid() {
     var list = visibleRepos();
+    var pageSize = state.pageSize;
+    var totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+    if (state.page > totalPages) {
+      state.page = totalPages;
+    }
+    if (state.page < 1) {
+      state.page = 1;
+    }
+    var start = (state.page - 1) * pageSize;
+    var pageList = list.slice(start, start + pageSize);
+
     els.grid.textContent = '';
     els.empty.hidden = list.length !== 0;
-    list.forEach(function (repo) {
+    pageList.forEach(function (repo) {
       els.grid.appendChild(buildCard(repo));
     });
+    renderPager(list.length, totalPages);
   }
 
   function renderStatus() {
@@ -343,13 +512,8 @@
       els.updated.hidden = true;
       return;
     }
-    var categories = [];
-    state.repos.forEach(function (r) {
-      if (categories.indexOf(r.category) === -1) {
-        categories.push(r.category);
-      }
-    });
-    els.count.textContent = '收录 ' + state.repos.length + ' 个应用 · ' + categories.length + ' 个分类';
+    var tags = allTags();
+    els.count.textContent = '收录 ' + state.repos.length + ' 个应用 · ' + (tags.length - 1) + ' 个标签';
   }
 
   function load() {
@@ -363,7 +527,8 @@
 
     fetchConfig().then(function (data) {
       var rawRepos = data && Array.isArray(data.repos) ? data.repos : [];
-      state.repos = rawRepos.map(normalizeRepo).filter(function (r) { return r !== null; });
+      state.repos = shuffle(rawRepos.map(normalizeRepo).filter(function (r) { return r !== null; }));
+      state.page = 1;
       state.loading = false;
       renderStatus();
       renderMeta();
@@ -384,6 +549,7 @@
       renderMeta();
       els.grid.textContent = '';
       els.empty.hidden = true;
+      els.pager.hidden = true;
       els.importAllBtn.textContent = '一键导入到小白盒子';
     });
   }
@@ -400,8 +566,41 @@
 
   els.search.addEventListener('input', function () {
     state.keyword = els.search.value.trim();
+    state.page = 1;
     renderGrid();
   });
 
+  els.pageSize.addEventListener('change', function () {
+    var selected = Number(els.pageSize.value);
+    if (PAGE_SIZES.indexOf(selected) === -1) {
+      return;
+    }
+    state.pageSize = selected;
+    state.page = 1;
+    try {
+      window.localStorage.setItem(PAGE_SIZE_KEY, String(selected));
+    } catch (e) {
+      // 忽略存储失败
+    }
+    renderGrid();
+  });
+
+  window.addEventListener('scroll', function () {
+    if (window.pageYOffset > 320) {
+      els.backTop.classList.add('show');
+    } else {
+      els.backTop.classList.remove('show');
+    }
+  }, { passive: true });
+
+  els.backTop.addEventListener('click', function () {
+    try {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (e) {
+      window.scrollTo(0, 0);
+    }
+  });
+
+  els.pageSize.value = String(state.pageSize);
   load();
 })();
