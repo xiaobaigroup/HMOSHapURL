@@ -1,82 +1,138 @@
 {
   "repos": [
-   {
+    {
       "label": "Auto-Installer",
-      "url": "https://github.com/likuai2010/auto-installer"
+      "url": "https://github.com/likuai2010/auto-installer",
+      "intro": "HarmonyOS Next HAP 安装器（小白调试助手）",
+      "category": "工具",
+      "remark": ""
     },
     {
-      "label": "Moonlight-HMOS",
-      "url": "https://github.com/likuai2010/moonlight-harmonyos"
+      "label": "手柄测试",
+      "url": "https://github.com/crazypig321/Next_Controller",
+      "intro": "HarmonyOS NEXT 手柄测试软件",
+      "category": "工具",
+      "remark": ""
     },
     {
-      "label": "Moonlight-OH",
-      "url": "https://gitee.com/smdsbz/moonlight-ohos"
-    },
-    {
-      "label": "Next_Controller",
-      "url": "https://github.com/crazypig321/Next_Controller"
+      "label": "应用包名分享",
+      "url": "https://github.com/SummerKaze/HMOS-AppBundleNameForShared",
+      "intro": "从华为应用市场分享链接提取应用包名",
+      "category": "工具",
+      "remark": ""
     },
     {
       "label": "冲浪喵",
-      "url": "https://gitee.com/awa_Liny/LinysBrowser_NEXT"
-    },
-    {
-      "label": "Melotopia",
-      "url": "https://github.com/Chenlvin/Melotopia-HMOS"
-    },
-    {
-      "label": "Kazumi",
-      "url": "https://github.com/ErBWs/Kazumi"
-    },
-    {
-      "label": "LlamaCppServer",
-      "url": "https://github.com/Aloereed/llama.cpp-server-ohos"
+      "url": "https://gitee.com/awa_Liny/LinysBrowser_NEXT",
+      "intro": "实验性鸿蒙浏览器，动画精美、功能有趣",
+      "category": "浏览器",
+      "remark": "GitHub 预发布：https://github.com/awaLiny2333/LinysBrowser_NEXT"
     },
     {
       "label": "流心视频",
-      "url": "https://github.com/Yebingiscn/SweetVideo"
+      "url": "https://github.com/Yebingiscn/SweetVideo",
+      "intro": "HarmonyOS NEXT 原生视频播放器",
+      "category": "影音",
+      "remark": ""
     },
     {
       "label": "Player",
-      "url": "https://github.com/RohyTeam/Player"
+      "url": "https://github.com/RohyTeam/Player",
+      "intro": "ArkUI 原生视频播放器",
+      "category": "影音",
+      "remark": "已归档"
     },
     {
-      "label": "JellyFin_HarmonyOS",
-      "url": "https://github.com/chashaochang/JellyFin_HarmonyOS"
+      "label": "Melotopia",
+      "url": "https://github.com/Chenlvin/Melotopia-HMOS",
+      "intro": "HarmonyOS 原生音乐播放器",
+      "category": "影音",
+      "remark": ""
+    },
+    {
+      "label": "JellyFin HarmonyOS",
+      "url": "https://github.com/chashaochang/JellyFin_HarmonyOS",
+      "intro": "Jellyfin 非官方鸿蒙客户端",
+      "category": "影音",
+      "remark": ""
     },
     {
       "label": "Finmony",
-      "url": "https://github.com/guhf/Finmony"
+      "url": "https://github.com/guhf/Finmony",
+      "intro": "HarmonyOS NEXT 第三方 Jellyfin 客户端",
+      "category": "影音",
+      "remark": ""
+    },
+    {
+      "label": "Moonlight-HMOS",
+      "url": "https://github.com/likuai2010/moonlight-harmonyos",
+      "intro": "Moonlight 流式游戏串流（HarmonyOS 版）",
+      "category": "串流",
+      "remark": ""
+    },
+    {
+      "label": "Moonlight-OH",
+      "url": "https://gitee.com/smdsbz/moonlight-ohos",
+      "intro": "Moonlight 客户端（HarmonyOS Next）",
+      "category": "串流",
+      "remark": ""
+    },
+    {
+      "label": "Kazumi",
+      "url": "https://github.com/ErBWs/Kazumi",
+      "intro": "基于 Flutter 的在线动漫应用",
+      "category": "动漫",
+      "remark": "原版：https://github.com/Predidit/Kazumi"
     },
     {
       "label": "AnimeZ",
-      "url": "https://github.com/Z-P-J/AnimeZ"
-    },
-    {
-      "label": "应用包名获取",
-      "url": "https://github.com/SummerKaze/AppBundleNameForShared"
-    },
-    {
-      "label": "开源阅读",
-      "url": "https://github.com/mgz0227/legado-Harmony"
+      "url": "https://github.com/Z-P-J/AnimeZ",
+      "intro": "OpenHarmony 开源看动漫应用",
+      "category": "动漫",
+      "remark": "分支：https://github.com/XHXYT/AnimeZ"
     },
     {
       "label": "拷贝漫画",
-      "url": "https://github.com/niuhuan/copi-ohos"
+      "url": "https://github.com/niuhuan/copi-ohos",
+      "intro": "拷贝漫画鸿蒙 NEXT 客户端",
+      "category": "动漫",
+      "remark": ""
     },
     {
       "label": "Pixez",
-      "url": "https://github.com/bgli100/pixez-flutter-ohos"
+      "url": "https://github.com/bgli100/pixez-flutter-ohos",
+      "intro": "第三方 Pixiv Flutter 客户端（OpenHarmony）",
+      "category": "动漫",
+      "remark": "原版：https://github.com/Notsfsssf/pixez-flutter"
     },
     {
-      "label": "PicACG-OH",
-      "url": "https://github.com/Luxcis/PicACG_Next"
-    }
-,
-   {
+      "label": "PicACG",
+      "url": "https://github.com/Luxcis/PicACG_Next",
+      "intro": "哔咔漫画鸿蒙 NEXT 版",
+      "category": "动漫",
+      "remark": "已归档；分支：https://github.com/XHXYT/PicACG_Next"
+    },
+    {
+      "label": "开源阅读",
+      "url": "https://github.com/mgz0227/legado-Harmony",
+      "intro": "开源阅读（legado）鸿蒙版",
+      "category": "阅读",
+      "remark": "预发布"
+    },
+    {
+      "label": "Llama.cpp Server",
+      "url": "https://github.com/Aloereed/llama.cpp-server-ohos",
+      "intro": "Llama.cpp 服务端 OpenHarmony 版",
+      "category": "开发",
+      "remark": ""
+    },
+    {
       "label": "AxonHub-Harmony",
-      "url": "https://github.com/fryandev/axonhub"
+      "url": "https://github.com/fryandev/axonhub",
+      "intro": "AI 网关 AxonHub 的鸿蒙客户端",
+      "category": "开发",
+      "remark": "Releases 提供 openharmony hap"
     }
   ],
-  "updateTime": "1747585934677"
+  "updateTime": 1798548237448
 }

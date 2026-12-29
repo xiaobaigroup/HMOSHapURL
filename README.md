@@ -1,63 +1,55 @@
 # 鸿蒙应用收藏集
-一个鸿蒙应用仓库收藏集，致力于收藏展示适配鸿蒙平台项目
 
-快捷导入方式(请确保能够正常访问此链接)：https://github.com/XHXYT/HMOSHapURL/blob/main/repo_config.json
+一个面向 HarmonyOS / OpenHarmony 的开源应用仓库收藏集，致力于收录并展示已适配鸿蒙平台的开源项目，支持通过配置文件一键导入兼容 GitStore 协议的客户端（如 GitBox / 小白盒子）。
 
-## 开源项目
-- 冲浪喵 \
-Gitee： https://gitee.com/awa_Liny/LinysBrowser_NEXT/releases \
-Github-预发布：https://github.com/awaLiny2333/LinysBrowser_NEXT/releases
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-HarmonyOS%20%2F%20OpenHarmony-green)](https://www.openharmony.cn)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 
-- Melotopia \
-https://github.com/Chenlvin/Melotopia-HMOS
+## 在线页面
 
-- Kazumi \
-鸿蒙版：https://github.com/ErBWs/Kazumi/releases \
-原版：https://github.com/Predidit/Kazumi/releases
+**https://xiaobaigroup.github.io/HMOSHapURL/**
 
-- moonlight-harmonyos \
-https://github.com/likuai2010/moonlight-harmonyos
+页面支持搜索、分类筛选、单应用一键导入，以及「一键导入到小白盒子」整份收藏集导入（`gitbox://` 深链）。应用列表以在线页面为准，README 不再重复维护表格。
 
-- moonlight-oh \
-https://gitee.com/smdsbz/moonlight-ohos/releases
+## 快速导入
 
-- Llama.cpp Server \
-https://github.com/Aloereed/llama.cpp-server-ohos/releases 
+配置文件：[repo_config.json](repo_config.json)
 
-- 流心视频 \
-https://github.com/Yebingiscn/SweetVideo/releases
+- 导入链接（推荐，CDN）：
+  `https://cdn.jsdelivr.net/gh/xiaobaigroup/HMOSHapURL@main/repo_config.json`
+- 导入链接（原始，GitHub 访问不畅时可能超时）：
+  `https://raw.githubusercontent.com/xiaobaigroup/HMOSHapURL/main/repo_config.json`
+- 导入链接（加速）：
+  `https://ghfast.top/https://raw.githubusercontent.com/xiaobaigroup/HMOSHapURL/main/repo_config.json`
+- 网页预览：https://github.com/xiaobaigroup/HMOSHapURL/blob/main/repo_config.json
 
-- Player \
-https://github.com/RohyTeam/Player
+导入步骤（GitBox / 小白盒子）：
 
-- JellyFin_HarmonyOS \
-https://github.com/chashaochang/JellyFin_HarmonyOS/releases
+1. 进入仓库列表页，选择「URL 导入」
+2. 粘贴上述导入链接并确认
+3. 等待批量导入完成（版本信息由客户端从各仓库 Releases 实时获取）
 
-- Finmony(JellyFin)
-https://github.com/guhf/Finmony/releases/
+也支持深链导入（需 GitBox（小白盒子）支持 `gitbox://` 的版本）：
 
-- 手柄测试 \
-https://github.com/crazypig321/Next_Controller
+- 整份收藏集：`gitbox://import?config=<导入链接>`
+- 单个仓库：`gitbox://import?repo=<仓库地址>&label=<应用名>`
 
-- AnimeZ \
-主仓库：https://github.com/Z-P-J/AnimeZ/releases \
-分支：https://github.com/XHXYT/AnimeZ/releases
+> 配置文件中的每条只指向仓库主页，不存放安装包本体。
 
-- 应用包名分享 \
-https://github.com/SummerKaze/AppBundleNameForShared
+## 收录规则
 
-- 开源阅读 \
-预发布：https://github.com/mgz0227/legado-Harmony/releases 
+- 开源、已适配 HarmonyOS / OpenHarmony、可获取 `.hap` / `.app` / `.zip` 等鸿蒙安装包
+- 合法合规、来源可靠（优先官方主仓库）；衍生版、分支、原版、预发布链接写入 `remark`，不单独建条目
+- 已归档但安装包仍可获取：保留条目，`remark` 标注「已归档」
 
-- 拷贝漫画 \
-https://github.com/niuhuan/copi-ohos 
+完整收录标准、字段规范与提交步骤见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
-- Pixez \
-鸿蒙版：https://github.com/bgli100/pixez-flutter-ohos \
-原版：https://github.com/Notsfsssf/pixez-flutter
+## 免责声明
 
-- PicACG \
-主仓库：https://github.com/Luxcis/PicACG_Next \
-分支：https://github.com/XHXYT/PicACG_Next
+- 本仓库与在线页面仅提供第三方项目仓库链接的收藏汇总，不托管任何安装包，不对被收录项目的内容、安全性及合法性负责
+- 安装任何应用前请自行评估风险；如发现侵权或违规内容，请通过 Issue 联系移除
 
+## 开源协议
 
+本收藏集自身采用 [GPL-3.0](LICENSE) 授权，不改变被收录项目各自的授权协议。

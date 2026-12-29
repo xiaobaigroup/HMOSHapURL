@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>鸿蒙应用收藏集</title>
+  <meta name="description" content="面向 HarmonyOS / OpenHarmony 的开源应用仓库收藏集，支持一键导入 GitBox（小白盒子）。" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <h1>鸿蒙应用收藏集</h1>
+          <p class="subtitle">面向 HarmonyOS / OpenHarmony 的开源应用仓库收藏集</p>
+        </div>
+        <nav class="hero-links" aria-label="外部链接">
+          <a href="https://github.com/xiaobaigroup/HMOSHapURL" target="_blank" rel="noopener">GitHub 仓库</a>
+          <a href="https://github.com/xiaobaigroup/HMOSHapURL/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">收录规则</a>
+        </nav>
+      </div>
+
+      <div class="hero-meta">
+        <span id="count" class="meta-pill">正在加载…</span>
+        <span id="updated" class="meta-pill" hidden></span>
+      </div>
+
+      <div class="hero-actions">
+        <button id="importAllBtn" class="btn btn-primary" type="button" disabled>一键导入到小白盒子</button>
+        <button id="copyConfigBtn" class="btn" type="button" disabled>复制导入链接</button>
+      </div>
+      <p class="hero-tip">
+        点击「一键导入」将尝试唤起小白盒子（GitBox）并导入全部仓库；若未能唤起，可复制链接后在小白盒子仓库列表页选择「URL 导入」粘贴。
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar" aria-label="搜索与筛选">
+      <label class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="搜索应用名称、简介或仓库…" autocomplete="off" />
+      </label>
+      <div id="chips" class="chips" role="tablist" aria-label="分类筛选"></div>
+    </section>
+
+    <div id="status" class="status" role="status">正在加载收藏集…</div>
+    <section id="grid" class="grid" aria-live="polite"></section>
+    <div id="empty" class="empty" hidden>没有匹配的应用</div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>本页面仅提供第三方项目仓库链接的收藏汇总，不托管任何安装包；安装前请自行评估风险。</p>
+      <p class="footer-links">
+        <a href="https://github.com/xiaobaigroup/HMOSHapURL/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">贡献指南</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/xiaobaigroup/HMOSHapURL/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/xiaobaigroup/HMOSHapURL" target="_blank" rel="noopener">GitHub</a>
+      </p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
