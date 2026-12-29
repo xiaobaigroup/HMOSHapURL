@@ -56,6 +56,9 @@ https://github.com/niuhuan/copi-ohos
 鸿蒙版：https://github.com/bgli100/pixez-flutter-ohos \
 原版：https://github.com/Notsfsssf/pixez-flutter
 
+- FlClash 鸿蒙版（HarmonyOS 7 ARM64，需自行签名） \
+https://github.com/se-planet/FlClash-HarmonyOS/releases
+
 - PicACG \
 主仓库：https://github.com/Luxcis/PicACG_Next \
 分支：https://github.com/XHXYT/PicACG_Next
