@@ -183,7 +183,15 @@
       "tags": ["阅读", "短剧", "影音"],
       "submittedBy": "网络收录",
       "remark": "移植自上游 fqapp：https://github.com/ch6vip/fqapp"
+    },
+    {
+      "label": "HappyVPN",
+      "url": "https://github.com/fanxu1218/HappVpnOpen",
+      "intro": "鸿蒙 PC 原生多协议 VPN 客户端，支持订阅导入与规则分流",
+      "tags": ["网络", "工具"],
+      "submittedBy": "fanxu1218",
+      "remark": "闭源，仓库用于发布与反馈。仅限支持本地安装的鸿蒙 PC，解压 Release 中的 ZIP 后打开 .app。需自备订阅或服务器。"
     }
   ],
-  "updateTime": 1798557233657
+  "updateTime": 1798702100069
 }
